@@ -3,24 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GANESH — Portfolio</title>
+  <title>demo website — Portfolio</title>
   <style>
     :root {
-      --bg: #fafafa;
-      --text: #141414;
-      --muted: #666666;
-      --border: #e5e5e5;
-      --accent: #141414;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #111111;
-        --text: #f2f2f2;
-        --muted: #999999;
-        --border: #262626;
-        --accent: #ffffff;
-      }
+      --bg: #0b0f19;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
     }
 
     * {
@@ -29,77 +23,319 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.18), transparent 45%);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.5rem;
-    }
-
-    main {
-      max-width: 560px;
-      width: 100%;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.25rem;
-    }
-
-    .role {
-      font-size: 1rem;
-      color: var(--muted);
-      margin-bottom: 1.75rem;
-    }
-
-    .bio {
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+      flex-direction: column;
     }
 
     a {
-      color: var(--accent);
+      color: inherit;
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    a:hover {
-      border-bottom-color: var(--accent);
-      opacity: 0.8;
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 25, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #818cf8, #f472b6, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3rem;
+    }
+
+    .hero {
+      max-width: 680px;
+      margin-bottom: 4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      color: #a5b4fc;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #f472b6 50%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .bio {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Projects Grid */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: rgba(244, 114, 182, 0.45);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-pill {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.8);
+    }
+
+    .footer-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">demo website</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>GANESH</h1>
-    <p class="role">demo &amp; demo</p>
-    <p class="bio">
-     Lorem ipsum dolor sit amet consectetur adipisicing elit. Assumenda aliquam quis ex voluptatibus ea quidem. Assumenda fugit sint soluta at aliquid voluptatibus a tempore minus incidunt. Consequatur cum temporibus odio.
-    </p>
-    <nav class="links" aria-label="Contact and links">
-      <a href="mailto:hello@example.com">Email</a>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
-    </nav>
+    <section class="hero">
+      <span class="badge">Available for new projects</span>
+      <h1>Hi, I'm <span class="gradient-text">GANESH</span>.<br />I build colorful web experiences.</h1>
+      <p class="bio">
+        Welcome to <strong>demo website</strong> — a showcase of fast, modern web applications,
+        developer tools, and clean user interfaces crafted with care.
+      </p>
+      <div class="cta-group">
+        <a href="#work" class="btn-primary">View Projects</a>
+        <a href="mailto:hello@example.com" class="btn-secondary">Get in Touch</a>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 class="section-title">Featured Work</h2>
+      <div class="projects">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card">
+          <span class="card-tag">Web App</span>
+          <h3>NoteFlow</h3>
+          <p>A keyboard-first markdown notes app with instant local search and themes.</p>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card">
+          <span class="card-tag">CLI Tool</span>
+          <h3>PulseCLI</h3>
+          <p>Lightweight terminal utility for monitoring local dev servers and ports.</p>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card">
+          <span class="card-tag">Design System</span>
+          <h3>GridKit</h3>
+          <p>Zero-dependency CSS layout primitives for editorial and landing pages.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Stack</h2>
+      <div class="skills">
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">React</span>
+        <span class="skill-pill">Node.js</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">CSS &amp; UI Design</span>
+      </div>
+    </section>
   </main>
+
+  <footer id="contact">
+    <div class="footer-container">
+      <span>&copy; 2026 demo website. Built by GANESH.</span>
+      <div class="footer-links">
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
